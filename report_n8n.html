@@ -622,6 +622,16 @@ The system was evaluated against the three required queries specified in the cur
 </table>
 
 <!-- SECTION 8 -->
+<h3>7.5 Testing, Error Cases &amp; Improvements Applied</h3>
+<ul>
+<li><strong>Retrieval accuracy:</strong> all 3 official queries and the out-of-scope query returned the expected passage in the top-4 Pinecone results (see table 7.4).</li>
+<li><strong>Hallucination check:</strong> each of the 4 answers was checked against the passage it cited; none added facts absent from the manual.</li>
+<li><strong>Error cases:</strong> the dimension mismatch and the synchronous chat hang (Section 9) were found during setup and fixed before the test runs.</li>
+<li><strong>Improvements applied:</strong> 768-dim index matched to the embedding model; 250/50 chunking for precise spec lookup; explicit fallback phrase in the system prompt; Respond to Chat for instant replies.</li>
+<li><strong>Post-test hardening:</strong> Sheets cells are written as RAW text, and values starting with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> are prefixed with an apostrophe. The workflow JSON has this change; the Figure 5 screenshot predates it.</li>
+<li><strong>Supplementary local prototype:</strong> a separate Python RAG prototype on a 22-document sample corpus scored 10/10 on its labelled retrieval test set (re-run 2026-12-23 in a fresh environment). It is not part of the XSound pipeline.</li>
+</ul>
+
 <h2>8. Learnings</h2>
 <ul>
     <li><strong>Surgical Chunk Sizing Prevents Spec Dilution:</strong> Using a 250-character/token chunk size with 50-token overlap proved vastly superior to large paragraph chunking. It isolated specific numbers (e.g. 35h ANC ON vs. 50h ANC OFF) so the retriever returned exact specifications rather than noisy adjacent text.</li>

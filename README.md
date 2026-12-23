@@ -52,7 +52,7 @@ The prescribed spec allows either HuggingFace (768-dim) or OpenAI `text-embeddin
 Uses a sample knowledge base (`data/raw/`, 22 markdown files for *Nimbus Home Goods*). It is separate from the n8n submission and does not use the XSound manual.
 
 ### Requirements
-- Python 3.11 or newer (the original build used 3.13 on macOS; the bundled `venv/` could not be loaded on this machine, so this setup is not yet verified on a fresh install).
+- Python 3.11 or newer. Verified 2026-12-23 on Python 3.13 (macOS) in a fresh venv with `requirements.txt`.
 - A Gemini API key, only for the generation step and the UI's live answers.
 
 ### Setup (fresh clone)
@@ -93,6 +93,7 @@ instructions.md         original project brief (written for a Claude-based build
 ### Known limits
 - `outputs/query_response_log.csv` was compiled by hand from the n8n Google Sheet run. No script in `src/` produces it.
 - The hit-rate test set is small (10 queries), so the 100% result is not a broad benchmark.
+- `src/generate.py` and the live answers in the UI need a Gemini key; the Gemini step was not run in the 2026-12-23 check.
 
 ---
 

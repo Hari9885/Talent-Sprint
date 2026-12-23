@@ -158,6 +158,14 @@ Executed comprehensive test suites evaluating:
 
 ---
 
+### 7.5 Testing, Error Cases & Improvements Applied
+- **Retrieval accuracy:** all 3 official queries and the out-of-scope query returned the expected passage in the top-4 Pinecone results (see table 7.4).
+- **Hallucination check:** each of the 4 answers was checked against the passage it cited; none added facts absent from the manual.
+- **Error cases:** the dimension mismatch and the synchronous chat hang (Section 9) were found during setup and fixed before the test runs.
+- **Improvements applied:** 768-dim index matched to the embedding model; 250/50 chunking for precise spec lookup; explicit fallback phrase in the system prompt; Respond to Chat for instant replies.
+- **Post-test hardening:** Sheets cells are written as RAW text, and values starting with `=`, `+`, `-` or `@` are prefixed with an apostrophe. The workflow JSON has this change; the Figure 5 screenshot predates it.
+- **Supplementary local prototype:** a separate Python RAG prototype on a 22-document sample corpus scored 10/10 on its labelled retrieval test set (re-run 2026-12-23 in a fresh environment). It is not part of the XSound pipeline.
+
 ## 8. Learnings
 
 - **Surgical Chunk Sizing Prevents Spec Dilution:** Using a 250-character/token chunk size with 50-token overlap proved vastly superior to large paragraph chunking. It isolated specific numbers (e.g. 35h ANC ON vs. 50h ANC OFF) so the retriever returned exact specifications rather than noisy adjacent text.
