@@ -72,7 +72,7 @@ with st.sidebar:
     env_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
     api_key_input = st.text_input(
         "Gemini API Key",
-        value=env_key,
+        value="",
         type="password",
         help="Reads from GEMINI_API_KEY or GOOGLE_API_KEY in .env/environment, or enter manually.",
     )
@@ -135,7 +135,7 @@ with tab1:
         retrieval_ms = (time.perf_counter() - t0) * 1000
 
         # Step 2: Generation
-        active_key = api_key_input.strip() if api_key_input else None
+        active_key = (api_key_input.strip() if api_key_input else "") or env_key or None
         t1 = time.perf_counter()
         
         if active_key:

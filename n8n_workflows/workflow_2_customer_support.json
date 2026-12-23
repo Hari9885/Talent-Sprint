@@ -11,7 +11,10 @@
       "name": "When chat message received",
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.1,
-      "position": [220, 300],
+      "position": [
+        220,
+        300
+      ],
       "webhookId": "customer-query-rag-agent"
     },
     {
@@ -26,7 +29,10 @@
       "name": "AI Agent",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 1.6,
-      "position": [480, 300]
+      "position": [
+        480,
+        300
+      ]
     },
     {
       "parameters": {
@@ -39,7 +45,10 @@
       "name": "Google Gemini Chat Model",
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
-      "position": [400, 520]
+      "position": [
+        400,
+        520
+      ]
     },
     {
       "parameters": {
@@ -57,7 +66,10 @@
       "name": "Pinecone Vector Store Tool",
       "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
       "typeVersion": 1,
-      "position": [620, 520]
+      "position": [
+        620,
+        520
+      ]
     },
     {
       "parameters": {
@@ -67,7 +79,10 @@
       "name": "Embeddings HuggingFace Inference",
       "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
       "typeVersion": 1,
-      "position": [620, 720]
+      "position": [
+        620,
+        720
+      ]
     },
     {
       "parameters": {
@@ -80,7 +95,10 @@
       "name": "Respond to Chat",
       "type": "@n8n/n8n-nodes-langchain.chatResponse",
       "typeVersion": 1.1,
-      "position": [780, 300]
+      "position": [
+        780,
+        300
+      ]
     },
     {
       "parameters": {
@@ -98,18 +116,23 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Query": "={{ $('When chat message received').item.json.chatInput }}",
-            "Response": "={{ $json.output }}",
+            "Query": "={{ /^[=+\\-@]/.test(String($('When chat message received').item.json.chatInput)) ? \"'\" + $('When chat message received').item.json.chatInput : $('When chat message received').item.json.chatInput }}",
+            "Response": "={{ /^[=+\\-@]/.test(String($json.output)) ? \"'\" + $json.output : $json.output }}",
             "Timestamp": "={{ $now.toISO() }}"
           }
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "2b3c4d5e-0002-4000-8000-000000000007",
       "name": "Append to Google Sheets Log",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.4,
-      "position": [1020, 300]
+      "position": [
+        1020,
+        300
+      ]
     }
   ],
   "connections": {
@@ -184,4 +207,3 @@
     "executionOrder": "v1"
   }
 }
-
