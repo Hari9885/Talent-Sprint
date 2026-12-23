@@ -1,0 +1,112 @@
+[
+  {
+    "query": "How many days do I have to return something I bought?",
+    "answer": "You have 30 days from the date of delivery to return most items to Nimbus Home Goods. To qualify for a return, the item must be unused, in its original packaging, and include all tags and accessories.\n\nSources: returns_01_policy",
+    "sources_used": [
+      "returns_01_policy",
+      "returns_05_damaged_defective",
+      "returns_04_refund_timeline",
+      "returns_03_exceptions",
+      "returns_02_process"
+    ]
+  },
+  {
+    "query": "What items can't be returned?",
+    "answer": "The following categories cannot be returned under any circumstances due to hygiene or safety regulations:\n- Bedding and pillows that have been opened or removed from packaging\n- Custom or made-to-order furniture pieces\n- Clearance and final-sale items (explicitly marked on the product page)\n- Gift cards and digital vouchers\n- Assembled furniture (unless defective on delivery)\n\nSources: returns_03_exceptions",
+    "sources_used": [
+      "returns_03_exceptions",
+      "returns_05_damaged_defective",
+      "returns_01_policy",
+      "returns_02_process",
+      "returns_04_refund_timeline"
+    ]
+  },
+  {
+    "query": "My couch arrived with a broken leg, what do I do?",
+    "answer": "If your couch arrived damaged or defective, do not use the standard return flow. Instead:\n1. Take photos of the damaged leg and the outer shipping box.\n2. Email support@nimbushomegoods.com within 48 hours of delivery with your order number and attached photos.\n3. Nimbus will arrange for either a free replacement couch, replacement parts, or a full refund with no return shipping fee required.\n\nSources: returns_05_damaged_defective",
+    "sources_used": [
+      "returns_05_damaged_defective",
+      "returns_03_exceptions",
+      "general_02_price_match_warranty",
+      "shipping_01_domestic",
+      "returns_02_process"
+    ]
+  },
+  {
+    "query": "How much does standard shipping cost?",
+    "answer": "Standard shipping (5-7 business days) is free on all orders totaling $75 or more. For orders under $75, standard shipping is a flat rate of $6.99.\n\nSources: shipping_01_domestic",
+    "sources_used": [
+      "shipping_01_domestic",
+      "shipping_02_international",
+      "returns_03_exceptions",
+      "returns_05_damaged_defective",
+      "shipping_03_tracking"
+    ]
+  },
+  {
+    "query": "Can you ship to the UK?",
+    "answer": "Yes, Nimbus Home Goods ships internationally to the UK (along with Canada and Australia). International shipping takes approximately 10-15 business days. Please note that international shipping is not available for furniture or freight items.\n\nSources: shipping_02_international",
+    "sources_used": [
+      "shipping_02_international",
+      "shipping_01_domestic",
+      "returns_03_exceptions",
+      "shipping_05_address_changes",
+      "returns_01_policy"
+    ]
+  },
+  {
+    "query": "My package says delivered but I never got it",
+    "answer": "If your tracking status shows delivered but the package is not found:\n1. Check around your porch, patio, side doors, garage, and building mailroom.\n2. Inquire with neighbors or household members.\n3. Wait 24 hours, as delivery carriers occasionally scan packages as delivered prematurely.\n4. If the package has still not arrived after 24 hours, contact support@nimbushomegoods.com within 7 days of the marked delivery date so an investigation can be opened.\n\nSources: shipping_03_tracking",
+    "sources_used": [
+      "shipping_03_tracking",
+      "returns_02_process",
+      "shipping_01_domestic",
+      "returns_05_damaged_defective",
+      "returns_01_policy"
+    ]
+  },
+  {
+    "query": "What payment methods do you take?",
+    "answer": "Nimbus Home Goods accepts the following payment methods at checkout:\n- Credit and debit cards: Visa, Mastercard, American Express, and Discover\n- Digital wallets: PayPal, Apple Pay, and Google Pay\n- Buy Now, Pay Later: Klarna (4 interest-free installments)\n\nWe do not accept cash on delivery, personal checks, or money orders.\n\nSources: billing_01_payment_methods",
+    "sources_used": [
+      "billing_01_payment_methods",
+      "billing_04_disputes_chargebacks",
+      "billing_02_invoices",
+      "billing_05_taxes_promos",
+      "returns_04_refund_timeline"
+    ]
+  },
+  {
+    "query": "I was charged for Nimbus Plus but want to cancel",
+    "answer": "You can cancel your Nimbus Plus subscription auto-renewal anytime in Account Settings > Nimbus Plus > Cancel Membership. If you were recently charged for renewal and cancel within 14 days without using any membership perks (such as free shipping), contact support@nimbushomegoods.com for a full refund of the $59 annual fee.\n\nSources: billing_03_subscription_charges",
+    "sources_used": [
+      "billing_03_subscription_charges",
+      "billing_04_disputes_chargebacks",
+      "account_04_deletion",
+      "billing_01_payment_methods",
+      "returns_01_policy"
+    ]
+  },
+  {
+    "query": "How do I reset a forgotten password?",
+    "answer": "To reset a forgotten password:\n1. Click 'Forgot Password' on the login screen.\n2. Enter the email address linked to your account.\n3. You will receive a password reset link by email within a few minutes (be sure to check your spam/junk folder if not received).\n4. Click the link to create a new password. The link expires after 2 hours for security.\n\nSources: account_02_password_reset",
+    "sources_used": [
+      "account_02_password_reset",
+      "account_05_security_2fa",
+      "account_03_email_profile_change",
+      "account_01_creation_login",
+      "account_04_deletion"
+    ]
+  },
+  {
+    "query": "How do I permanently delete my account?",
+    "answer": "To permanently delete your Nimbus account:\n1. Navigate to 'Account Settings' > 'Privacy' > 'Delete Account'.\n2. Confirm the request via the confirmation email sent to your address.\n3. Once confirmed, your account enters a 30-day grace period during which you may cancel the deletion. After 30 days, all personal data, payment info, and order history are permanently deleted or anonymized in compliance with privacy regulations.\n\nSources: account_04_deletion",
+    "sources_used": [
+      "account_04_deletion",
+      "account_02_password_reset",
+      "account_05_security_2fa",
+      "account_03_email_profile_change",
+      "account_01_creation_login"
+    ]
+  }
+]

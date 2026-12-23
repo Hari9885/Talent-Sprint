@@ -1,0 +1,187 @@
+{
+  "name": "Project 10 - Workflow 2: Customer Query & Response Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNode"
+        }
+      },
+      "id": "2b3c4d5e-0002-4000-8000-000000000001",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [220, 300],
+      "webhookId": "customer-query-rag-agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant designed to answer Product related queries based on the Product documents.\n\nRetrieve relevant information from the provided Product document and provide a concise, accurate, and informative answer to the user's query.\n\nUse the Pinecone tool to retrieve any information from the Product document. If the answer cannot be found in the provided documents, respond with \"I cannot find the answer in the available resources.\""
+        }
+      },
+      "id": "2b3c4d5e-0002-4000-8000-000000000002",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "modelName": "gemini-2.5-flash",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "2b3c4d5e-0002-4000-8000-000000000003",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [400, 520]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieve context from Pinecone for Product XSound Pro Headphones",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "my-product-files",
+          "mode": "list",
+          "cachedResultName": "my-product-files"
+        },
+        "topK": 4
+      },
+      "id": "2b3c4d5e-0002-4000-8000-000000000004",
+      "name": "Pinecone Vector Store Tool",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1,
+      "position": [620, 520]
+    },
+    {
+      "parameters": {
+        "model": "sentence-transformers/distilbert-base-nli-mean-tokens"
+      },
+      "id": "2b3c4d5e-0002-4000-8000-000000000005",
+      "name": "Embeddings HuggingFace Inference",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [620, 720]
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.output }}",
+        "options": {
+          "waitForUserReply": false
+        }
+      },
+      "id": "2b3c4d5e-0002-4000-8000-000000000006",
+      "name": "Respond to Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatResponse",
+      "typeVersion": 1.1,
+      "position": [780, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "Customer_Query_Audit_Log",
+          "mode": "name"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Interactions",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Query": "={{ $('When chat message received').item.json.chatInput }}",
+            "Response": "={{ $json.output }}",
+            "Timestamp": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "2b3c4d5e-0002-4000-8000-000000000007",
+      "name": "Append to Google Sheets Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [1020, 300]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings HuggingFace Inference": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store Tool",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Chat": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
+

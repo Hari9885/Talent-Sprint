@@ -1,0 +1,125 @@
+{
+  "hit_rate": 1.0,
+  "results": [
+    {
+      "query": "How many days do I have to return something I bought?",
+      "expected": "returns_01_policy",
+      "retrieved": [
+        "returns_01_policy",
+        "returns_05_damaged_defective",
+        "returns_04_refund_timeline",
+        "returns_03_exceptions",
+        "returns_02_process"
+      ],
+      "hit": true
+    },
+    {
+      "query": "What items can't be returned?",
+      "expected": "returns_03_exceptions",
+      "retrieved": [
+        "returns_03_exceptions",
+        "returns_05_damaged_defective",
+        "returns_01_policy",
+        "returns_02_process",
+        "returns_04_refund_timeline"
+      ],
+      "hit": true
+    },
+    {
+      "query": "My couch arrived with a broken leg, what do I do?",
+      "expected": "returns_05_damaged_defective",
+      "retrieved": [
+        "returns_05_damaged_defective",
+        "returns_03_exceptions",
+        "general_02_price_match_warranty",
+        "shipping_01_domestic",
+        "returns_02_process"
+      ],
+      "hit": true
+    },
+    {
+      "query": "How much does standard shipping cost?",
+      "expected": "shipping_01_domestic",
+      "retrieved": [
+        "shipping_01_domestic",
+        "shipping_02_international",
+        "returns_03_exceptions",
+        "returns_05_damaged_defective",
+        "shipping_03_tracking"
+      ],
+      "hit": true
+    },
+    {
+      "query": "Can you ship to the UK?",
+      "expected": "shipping_02_international",
+      "retrieved": [
+        "shipping_02_international",
+        "shipping_01_domestic",
+        "returns_03_exceptions",
+        "shipping_05_address_changes",
+        "returns_01_policy"
+      ],
+      "hit": true
+    },
+    {
+      "query": "My package says delivered but I never got it",
+      "expected": "shipping_03_tracking",
+      "retrieved": [
+        "shipping_03_tracking",
+        "returns_02_process",
+        "shipping_01_domestic",
+        "returns_05_damaged_defective",
+        "returns_01_policy"
+      ],
+      "hit": true
+    },
+    {
+      "query": "What payment methods do you take?",
+      "expected": "billing_01_payment_methods",
+      "retrieved": [
+        "billing_01_payment_methods",
+        "billing_04_disputes_chargebacks",
+        "billing_02_invoices",
+        "billing_05_taxes_promos",
+        "returns_04_refund_timeline"
+      ],
+      "hit": true
+    },
+    {
+      "query": "I was charged for Nimbus Plus but want to cancel",
+      "expected": "billing_03_subscription_charges",
+      "retrieved": [
+        "billing_03_subscription_charges",
+        "billing_04_disputes_chargebacks",
+        "account_04_deletion",
+        "billing_01_payment_methods",
+        "returns_01_policy"
+      ],
+      "hit": true
+    },
+    {
+      "query": "How do I reset a forgotten password?",
+      "expected": "account_02_password_reset",
+      "retrieved": [
+        "account_02_password_reset",
+        "account_05_security_2fa",
+        "account_03_email_profile_change",
+        "account_01_creation_login",
+        "account_04_deletion"
+      ],
+      "hit": true
+    },
+    {
+      "query": "How do I permanently delete my account?",
+      "expected": "account_04_deletion",
+      "retrieved": [
+        "account_04_deletion",
+        "account_02_password_reset",
+        "account_05_security_2fa",
+        "account_03_email_profile_change",
+        "account_01_creation_login"
+      ],
+      "hit": true
+    }
+  ]
+}
